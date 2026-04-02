@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أم تميم ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(#0f0c29,#302b63,#24243e);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* خلفية القلوب */
+#hearts-bg {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    overflow: hidden;
+}
+
+/* القلوب */
+.heart {
+    position: absolute;
+    color: #ff4d6d;
+    animation: float 6s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* المسافات */
+.section {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+/* الهيدر */
+.header img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    filter: brightness(0.4);
+}
+
+/* النص */
+.title {
+    font-size: 3rem;
+    margin-top: 20px;
+}
+
+.subtitle {
+    font-size: 1.4rem;
+    opacity: 0.9;
+}
+
+/* العداد */
+.timer {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+    max-width: 500px;
+    margin: auto;
+}
+
+.time-box {
+    background: rgba(255,255,255,0.1);
+    padding: 30px;
+    border-radius: 20px;
+    font-size: 1.6rem;
+}
+
+/* الأزرار */
+.love-btn {
+    width: 90%;
+    max-width: 500px;
+    padding: 20px;
+    margin: 20px auto;
+    display: block;
+    border-radius: 20px;
+    font-size: 1.4rem;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: white;
+}
+
+/* الكروت */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 25px;
+    max-width: 500px;
+    margin: auto;
+}
+
+.card {
+    perspective: 1000px;
+}
+
+.inner {
+    height: 160px;
+    transition: 0.6s;
+    transform-style: preserve-3d;
+    position: relative;
+}
+
+.card.active .inner {
+    transform: rotateY(180deg);
+}
+
+.face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    backface-visibility: hidden;
+}
+
+.front {
+    background: rgba(255,255,255,0.1);
+}
+
+.back {
+    background: #ff4d6d;
+    transform: rotateY(180deg);
+}
+</style>
+</head>
+
+<body>
+
+<!-- خلفية القلوب -->
+<div id="hearts-bg"></div>
+
+<!-- الهيدر -->
+<div class="header">
+    <img src="om-tamim.png">
+</div>
+
+<div class="section">
+    <div class="title">أم تميم ❤️</div>
+    <div class="subtitle">بحبك ❤</div>
+</div>
+
+<!-- العداد -->
+<div class="section">
+    <div class="timer">
+        <div class="time-box"><span id="d">0</span><br>يوم</div>
+        <div class="time-box"><span id="h">0</span><br>ساعة</div>
+        <div class="time-box"><span id="m">0</span><br>دقيقة</div>
+        <div class="time-box"><span id="s">0</span><br>ثانية</div>
+    </div>
+</div>
+
+<!-- النص -->
+<div class="section">
+    <h2>😂 اقفي هنا شوية متجريش</h2>
+</div>
+
+<!-- الأزرار -->
+<div class="section">
+    <button class="love-btn">❤️ بحبك ❤️</button>
+    <button class="love-btn">✨ بموت فيكي ✨</button>
+    <button class="love-btn">🔒 بعشقك 🔒</button>
+</div>
+
+<!-- الكروت -->
+<div class="section">
+    <h2>😉 دوسي علي الكروت</h2>
+
+    <div class="cards">
+        <div class="card" onclick="flip(this)">
+            <div class="inner">
+                <div class="face front">❤️</div>
+                <div class="face back">انتي حياتي ❤️</div>
+            </div>
+        </div>
+
+        <div class="card" onclick="flip(this)">
+            <div class="inner">
+                <div class="face front">❤️</div>
+                <div class="face back">بحبك اوي ❤️</div>
+            </div>
+        </div>
+
+        <div class="card" onclick="flip(this)">
+            <div class="inner">
+                <div class="face front">❤️</div>
+                <div class="face back">مقدرش اعيش من غيرك ❤️</div>
+            </div>
+        </div>
+
+        <div class="card" onclick="flip(this)">
+            <div class="inner">
+                <div class="face front">❤️</div>
+                <div class="face back">انتي الأمان ❤️</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- الصوت -->
+<audio id="music" src="music.mp3" loop></audio>
+
+<script>
+// flip
+function flip(card){
+    card.classList.toggle("active");
+}
+
+// تشغيل الموسيقى عند أول لمسة
+let played = false;
+document.body.addEventListener("click", () => {
+    if(!played){
+        document.getElementById("music").play();
+        played = true;
+    }
+});
+
+// timer
+const start = new Date("2025-11-13").getTime();
+
+setInterval(()=>{
+    let now = new Date().getTime();
+    let diff = now - start;
+
+    document.getElementById("d").innerText = Math.floor(diff/(1000*60*60*24));
+    document.getElementById("h").innerText = Math.floor((diff/(1000*60*60))%24);
+    document.getElementById("m").innerText = Math.floor((diff/(1000*60))%60);
+    document.getElementById("s").innerText = Math.floor((diff/1000)%60);
+},1000);
+
+// القلوب في الخلفية
+setInterval(()=>{
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100+"vw";
+    heart.style.fontSize = (Math.random()*20+10)+"px";
+
+    document.getElementById("hearts-bg").appendChild(heart);
+
+    setTimeout(()=>heart.remove(),6000);
+},200);
+</script>
+
+</body>
+</html>

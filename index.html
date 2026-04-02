@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جاهزة؟ 😉</title>
+    <style>
+        body {
+            background-color: #0f0c29; /* لون الخلفية الغامق من الفيديو */
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden; /* لإخفاء القلوب لما تخرج من الشاشة */
+        }
+
+        /* حاوية الكارت الأساسي */
+        .main-card {
+            background: rgba(255, 255, 255, 0.05); /* خلفية شفافة */
+            padding: 30px 20px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px); /* تأثير الضباب */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            z-index: 10; /* عشان الكارت يكون فوق القلوب */
+        }
+
+        /* ستايل الصورة الشخصية */
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%; /* دائرية */
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin: 0 0 10px 0;
+            color: white;
+        }
+
+        .sub-text {
+            font-size: 1rem;
+            margin-bottom: 30px;
+            opacity: 0.8;
+            color: #ff4d6d; /* لون القلب في الجملة */
+        }
+
+        /* حقل إدخال كلمة السر */
+        input {
+            width: 80%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(0,0,0,0.3);
+            color: white;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        /* زرار الدخول */
+        button {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: background 0.3s;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #e0445d;
+        }
+
+        /* تأثير القلوب الطايرة */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            animation: moveHearts 5s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes moveHearts {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <div class="main-card">
+        <img src="love.png" alt="Love" class="profile-pic">
+        
+        <h2>جاهزة؟ 😉</h2>
+        <p class="sub-text">كل اللي هنا هيفضل بيني وبينك طول العمر ❤️</p>
+        
+        <input type="text" id="passInput" placeholder="اكتبي love هنا">
+        <br>
+        <button onclick="checkPass()">يلا بسرعة افتحي ❤️😂</button>
+    </div>
+
+    <script>
+        // دالة التأكد من كلمة السر وتحويل الصفحة
+        function checkPass() {
+            const pass = document.getElementById('passInput').value.toLowerCase();
+            if(pass === 'love') {
+                // لو الصح، يفتح صفحة hj.html في نفس التبويب
+                window.location.href = 'hj.html';
+            } else {
+                alert("اكتبي كلمة love صح 😉❤️");
+            }
+        }
+
+        // دالة إنشاء القلوب الطايرة
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+                heart.style.fontSize = Math.random() * 15 + 10 + 'px';
+                
+                container.appendChild(heart);
+                
+                // حذف القلب بعد ما يخلص حركته عشان ميتقلش الصفحة
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000);
+            }, 300); // سرعة إنشاء القلوب
+        }
+
+        // تشغيل تأثير القلوب
+        createHearts();
+    </script>
+</body>
+</html>
